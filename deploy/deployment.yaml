@@ -1,0 +1,14 @@
+version: 1
+project: browser-plus
+artifacts:
+  app:
+    kind: oiapp
+    package: browser-plus
+    source: offline
+    version: "__PACKAGE_SHA256__"
+units:
+  app:
+    provider: oic
+    artifact: app
+maintenance:
+  on_failure: rollback

@@ -1,0 +1,32 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main, "fix/*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.13.0"
+          cache: npm
+      - run: npm ci
+      - run: npx --yes playwright-core@1.62.1 install-deps chromium
+      - run: npm run install-browser
+      - env:
+          OI_SOURCE_COMMIT: ${{ github.sha }}
+        run: npm run package
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-plus-linux-x64
+          path: dist/browser-plus-linux-x64.tar.gz*
+          if-no-files-found: error
