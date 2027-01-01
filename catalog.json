@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "browser-plus-source",
+  "name": "Browser Plus OIApp",
+  "items": [
+    {
+      "id": "browser-plus",
+      "kind": "app",
+      "name": "Browser Plus",
+      "description": "带账号级配置与一次性人工接管的 21-action Browser OIApp。",
+      "version": "2027.102.3800",
+      "category": "Loom 平台",
+      "requirements": "需要已接入 OIS 的 OIC、获准的 Registry 包范围，以及站点配置的 store_oic 安装目标。",
+      "platforms": [
+        "linux"
+      ],
+      "icon": "box",
+      "group": "loom",
+      "source": {
+        "package_kind": "app",
+        "application": "browser-plus",
+        "repository": "https://github.com/wyw-ai/loom-browser-plus"
+      },
+      "launch": "由 OIC 安装并登记独立 browser-plus 实例；不替换或扩大现有 browser 部署。"
+    }
+  ]
+}
