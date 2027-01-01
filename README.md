@@ -58,20 +58,33 @@ The build requires Node.js `24.13.0` on Windows x64 or Linux x64. It produces
 `release-lock.json`. The package contains Node, worker dependencies, Chromium,
 contracts, licenses, and the explicit 21-action export manifest.
 
-## DevOps deployment
+## DevOps delivery
 
-`deploy/deployment.yaml` is the DevOps source manifest. The package digest is
-rendered into `artifacts.app.version` by the release step; do not edit the
-placeholder by hand. Deploy through the DevOps OIApp sequence:
+Browser Plus is an OIApp package, not a Dockerfile service. Do not use
+`github_register` followed by `launch`: the GitHub importer intentionally
+reports `approved_runtime_slot` for OIApp manifests because it cannot infer a
+trusted OIC installation target. Do not deploy the package to the host.
+
+The repository is also a DevOps software source. `catalog.json` publishes the
+single entry `browser-plus-source/browser-plus`; `registry.json` binds
+`app/browser-plus` to this repository. The standard sequence is:
 
 ```text
-inspect → options(launch) → preview → apply → get_operation → inspect
+store_add/store_sync → Registry build/distribute
+→ options(intent="install", item="browser-plus-source/browser-plus", environment=…)
+→ preview → apply → get_operation → inspect
 ```
 
-Do not deploy the package to the host. The managed OIC runs it inside the
-DevOps-managed container, with state under the site's private OIC state
-directory. Browser Plus is a new deployment and must not widen or replace the
-existing `browser` deployment.
+The site must first authorize `app/browser-plus` in its Registry package scope
+and configure an OIC installation target in `environments.<environment>.store_oic`.
+The target selects the already paired OIC; the catalog never carries a host path,
+command or credential. Browser Plus is a new OIC instance and must not widen or
+replace the existing `browser` deployment.
+
+`deploy/deployment.yaml` remains the source manifest for sites that explicitly
+approve a native OIC runtime slot. The package digest is rendered into
+`artifacts.app.version` by `deploy/release.py`; do not edit the placeholder by
+hand.
 
 ## Acceptance
 
